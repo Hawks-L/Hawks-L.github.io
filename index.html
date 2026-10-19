@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leonardo Estepa | Ethical Hacker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portafolio de Leonardo Andrés Estepa Castro: ethical hacking, pentesting y desarrollo seguro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: columna única de lectura, cabecera tipo informe de pentest, secciones como hallazgos de un reporte */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #56637a;
+  --line: #d6dce6;
+  --accent: #0b6b7a;
+  --signal: #b5530f;
+  --code-bg: #e9edf3;
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1520; --surface: #151f2d; --ink: #e3e9f2; --muted: #93a1b6;
+    --line: #26344a; --accent: #4fc3cf; --signal: #f0a35e; --code-bg: #1b2738;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1520; --surface: #151f2d; --ink: #e3e9f2; --muted: #93a1b6;
+  --line: #26344a; --accent: #4fc3cf; --signal: #f0a35e; --code-bg: #1b2738;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.65 var(--body);
+}
+.wrap {
+  max-width: 60rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+.label {
+  font: 500 .75rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+
+/* Navegación */
+nav { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; flex-wrap: wrap; }
+.brand { font: 600 1rem/1 var(--mono); color: var(--ink); text-decoration: none; }
+.brand span { color: var(--accent); }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; }
+nav ul a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+nav ul a:hover { color: var(--ink); }
+
+/* Cabecera */
+header .wrap { padding-block: 4rem 3rem; display: grid; gap: 2rem; }
+header h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); font-weight: 700; letter-spacing: -.01em; }
+header .role { font: 500 1.15rem/1.4 var(--display); color: var(--accent); margin: .6rem 0 0; }
+header p.lead { max-width: 38rem; color: var(--muted); font-size: 1.08rem; margin: 1.2rem 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1.1rem;
+  font: 500 .92rem/1 var(--body); text-decoration: none; border-radius: 4px;
+  border: 1px solid var(--accent); color: var(--accent);
+}
+.btn.primary { background: var(--accent); color: var(--bg); }
+
+.scan {
+  font: 400 .84rem/1.7 var(--mono); background: var(--code-bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 1rem 1.2rem; overflow-x: auto; color: var(--ink); margin: 0;
+}
+.scan .p { color: var(--accent); }
+.scan .o { color: var(--signal); }
+.scan .c { color: var(--muted); }
+
+/* Secciones */
+section { border-top: 1px solid var(--line); }
+section .wrap { padding-block: 3.5rem; display: grid; gap: 1.8rem; }
+.sec-head { display: grid; gap: .5rem; }
+.sec-head h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); font-weight: 600; }
+.prose { max-width: 40rem; }
+.prose p { margin: 0 0 1rem; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.2rem 1.3rem; display: grid; gap: .6rem; align-content: start; min-width: 0; }
+.skill h3 { font-size: 1.1rem; font-weight: 600; }
+.skill p { margin: 0; color: var(--muted); font-size: .94rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.tags li { font: 400 .76rem/1 var(--mono); padding: .35rem .5rem; border-radius: 3px; background: var(--code-bg); color: var(--ink); }
+
+/* Metodología: secuencia real de una prueba de penetración */
+.phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.phases li { padding: 1.2rem 1.3rem; border-right: 1px solid var(--line); display: grid; gap: .4rem; align-content: start; min-width: 0; }
+.phases li:last-child { border-right: 0; }
+.phases .n { font: 600 .8rem/1 var(--mono); color: var(--signal); }
+.phases h3 { font-size: 1rem; font-weight: 600; }
+.phases p { margin: 0; color: var(--muted); font-size: .9rem; }
+@media (max-width: 52rem) { .phases li { border-right: 0; border-bottom: 1px solid var(--line); } .phases li:last-child { border-bottom: 0; } }
+
+/* Proyectos como hallazgos */
+.projects { display: grid; gap: 1rem; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.4rem 1.5rem; display: grid; gap: .8rem; }
+.project-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; align-items: baseline; }
+.project h3 { font-size: 1.2rem; font-weight: 600; }
+.project .meta { font: 400 .8rem/1.4 var(--mono); color: var(--muted); }
+.project ul.points { margin: 0; padding-left: 1.2rem; color: var(--ink); }
+.project ul.points li { margin-bottom: .3rem; }
+.project.pending { background: transparent; border-style: dashed; }
+.project.pending p { margin: 0; color: var(--muted); }
+
+/* Certificación */
+.cert { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; }
+.seal { width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 2px solid var(--accent); display: grid; place-items: center; font: 700 1.05rem/1 var(--display); color: var(--accent); }
+.cert h3 { font-size: 1.25rem; }
+.cert p { margin: .3rem 0 0; color: var(--muted); }
+@media (max-width: 30rem) { .cert { grid-template-columns: 1fr; } }
+
+.timeline { display: grid; gap: 1rem; margin: 0; }
+.timeline div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; }
+.timeline dt { font: 400 .85rem/1.6 var(--mono); color: var(--muted); }
+.timeline dd { margin: 0; }
+.timeline dd strong { display: block; }
+@media (max-width: 30rem) { .timeline div { grid-template-columns: 1fr; gap: .1rem; } }
+
+.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.contact-list li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; align-items: baseline; }
+.contact-list .v { font-family: var(--mono); font-size: .92rem; overflow-wrap: anywhere; user-select: all; }
+
+footer .wrap { padding-block: 2rem 3rem; color: var(--muted); font: 400 .8rem/1.5 var(--mono); border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio">hawks<span>@</span>estepa:~$</a>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#certificaciones">Certificaciones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="label">Portafolio · Tunja, Colombia</p>
+      <h1>Leonardo Andrés Estepa Castro</h1>
+      <p class="role">Ethical Hacker · Ingeniero de Sistemas en formación</p>
+      <p class="lead">Busco y documento vulnerabilidades en redes y aplicaciones web. Vengo del desarrollo full stack, así que entiendo cómo se construye el software que pruebo y cómo corregirlo.</p>
+      <div class="actions">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="https://github.com/Hawks-L" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/leonardo-andr%C3%A9s-estepa-castro" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <pre class="scan" aria-label="Resumen del perfil en formato de escaneo"><span class="p">$</span> nmap -sV leonardo-estepa
+<span class="c">Nmap scan report for leonardo-estepa (Tunja, CO)</span>
+PORT      STATE  SERVICE          VERSION
+22/tcp    <span class="o">open</span>   ethical-hacking  Cisco NetAcad Ethical Hacker (2025)
+80/tcp    <span class="o">open</span>   web-dev          JavaScript, Python, Java
+443/tcp   <span class="o">open</span>   secure-coding    OWASP Top 10
+3306/tcp  <span class="o">open</span>   data             Especialización en Ciencia de Datos (en curso)
+<span class="c">Service detection performed. 1 host up.</span></pre>
+  </div>
+</header>
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Sobre mí</p><h2>Del código a la seguridad</h2></div>
+    <div class="prose">
+      <p>Estudio décimo semestre de Ingeniería de Sistemas en la Universidad Santo Tomás y cursé la certificación Ethical Hacker de Cisco Networking Academy. Me formé primero como desarrollador full stack, y esa base es la que hoy uso para analizar aplicaciones desde adentro.</p>
+      <p>Me interesa el pentesting de redes y aplicaciones web, el hardening de servidores y la seguridad de dispositivos IoT. Documento cada prueba de forma clara, porque un hallazgo solo sirve si alguien puede entenderlo y corregirlo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Habilidades</p><h2>Áreas de trabajo</h2></div>
+    <div class="skills">
+      <article class="skill">
+        <h3>Pentesting y vulnerabilidades</h3>
+        <p>Reconocimiento, escaneo, explotación controlada y post-explotación en entornos de laboratorio.</p>
+        <ul class="tags"><li>Nmap</li><li>Metasploit</li><li>Kali Linux</li><li>Escaneo de vulnerabilidades</li></ul>
+      </article>
+      <article class="skill">
+        <h3>Seguridad de aplicaciones web</h3>
+        <p>Pruebas sobre las fallas más comunes en aplicaciones, con la mirada de quien también las desarrolla.</p>
+        <ul class="tags"><li>OWASP Top 10</li><li>Burp Suite</li><li>SQLi / XSS</li><li>Desarrollo seguro</li></ul>
+      </article>
+      <article class="skill">
+        <h3>Redes, servidores e IoT</h3>
+        <p>Ataques a redes cableadas e inalámbricas, medidas de protección en servidores y riesgos de dispositivos IoT.</p>
+        <ul class="tags"><li>Wireshark</li><li>Wi-Fi</li><li>Hardening</li><li>IoT</li></ul>
+      </article>
+      <article class="skill">
+        <h3>Desarrollo full stack</h3>
+        <p>Aplicaciones cliente-servidor y scripts para automatizar tareas de análisis.</p>
+        <ul class="tags"><li>JavaScript</li><li>Python</li><li>Java</li><li>UX/UI</li></ul>
+      </article>
+      <article class="skill">
+        <h3>Reportes y documentación</h3>
+        <p>Informes técnicos con hallazgos, impacto y recomendaciones, además de manuales de usuario.</p>
+        <ul class="tags"><li>Informes de pentest</li><li>CVSS</li><li>Documentación técnica</li></ul>
+      </article>
+      <article class="skill">
+        <h3>Habilidades blandas</h3>
+        <p>Liderazgo, trabajo en equipo, pensamiento analítico y resolución de problemas. Inglés intermedio.</p>
+        <ul class="tags"><li>Liderazgo</li><li>Trabajo en equipo</li><li>Inglés intermedio</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="metodologia">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Metodología</p><h2>Cómo hago una prueba de penetración</h2></div>
+    <ol class="phases">
+      <li><span class="n">FASE 1</span><h3>Planeación y alcance</h3><p>Objetivos, reglas de enganche y autorización por escrito.</p></li>
+      <li><span class="n">FASE 2</span><h3>Recolección de información</h3><p>Reconocimiento pasivo y activo, y escaneo de vulnerabilidades.</p></li>
+      <li><span class="n">FASE 3</span><h3>Explotación</h3><p>Validación controlada de las vulnerabilidades encontradas.</p></li>
+      <li><span class="n">FASE 4</span><h3>Reporte</h3><p>Hallazgos priorizados por riesgo, evidencia y recomendaciones.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Proyectos</p><h2>Trabajo destacado</h2></div>
+    <div class="projects">
+      <article class="project">
+        <div class="project-top"><h3>Análisis de vulnerabilidades en redes y aplicaciones web</h3><span class="meta">Proyecto de ciberseguridad · mar–may 2025</span></div>
+        <ul class="points">
+          <li>Análisis de vulnerabilidades en redes locales y aplicaciones web.</li>
+          <li>Investigación de medidas de seguridad para servidores y dispositivos IoT.</li>
+          <li>Aplicación de buenas prácticas de seguridad informática.</li>
+        </ul>
+        <ul class="tags"><li>Pentesting</li><li>Redes</li><li>IoT</li></ul>
+      </article>
+      <article class="project">
+        <div class="project-top"><h3>Aplicación web cliente-servidor</h3><span class="meta">Desarrollador full stack · mar–jun 2025</span></div>
+        <ul class="points">
+          <li>Front-end en JavaScript y back-end en Python y Java.</li>
+          <li>Interfaz diseñada con principios de UX/UI.</li>
+          <li>Documentación técnica y manuales de usuario.</li>
+        </ul>
+        <ul class="tags"><li>JavaScript</li><li>Python</li><li>Java</li></ul>
+      </article>
+      <article class="project pending">
+        <h3>Writeups de laboratorios</h3>
+        <p>Próximamente: resoluciones documentadas de máquinas y retos de práctica.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="certificaciones">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Certificaciones y formación</p><h2>Credenciales</h2></div>
+    <div class="cert">
+      <div class="seal" aria-hidden="true">EH</div>
+      <div>
+        <h3>Ethical Hacker</h3>
+        <p>Cisco Networking Academy · completado el 28 de diciembre de 2025</p>
+      </div>
+    </div>
+    <dl class="timeline">
+      <div><dt>2022 – hoy</dt><dd><strong>Ingeniería de Sistemas</strong>Universidad Santo Tomás</dd></div>
+      <div><dt>En curso</dt><dd><strong>Especialización en Ciencia de Datos</strong>Universidad Santo Tomás</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Contacto</p><h2>Hablemos</h2></div>
+    <ul class="contact-list">
+      <li><span class="label">Correo</span><span class="v">leonardoestepaac@gmail.com</span></li>
+      <li><span class="label">GitHub</span><a class="v" href="https://github.com/Hawks-L" rel="noopener">github.com/Hawks-L</a></li>
+      <li><span class="label">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/leonardo-andr%C3%A9s-estepa-castro" rel="noopener">leonardo-andrés-estepa-castro</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Leonardo Andrés Estepa Castro · Todas las pruebas descritas se realizaron en entornos autorizados.</div></footer>
+</body>
+</html>
