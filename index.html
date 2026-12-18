@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leonardo Estepa | Ethical Hacker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Portafolio de Leonardo Andrés Estepa Castro: ethical hacking, pentesting y desarrollo seguro.">
+<meta name="description" content="Portafolio de Leonardo Andrés Estepa Castro: analista SOC junior, ethical hacker certificado por Cisco, redes y desarrollo seguro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -152,6 +152,7 @@ footer .wrap { padding-block: 2rem 3rem; color: var(--muted); font: 400 .8rem/1.
     <ul>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#certificaciones">Certificaciones</a></li>
       <li><a href="#contacto">Contacto</a></li>
@@ -162,23 +163,26 @@ footer .wrap { padding-block: 2rem 3rem; color: var(--muted); font: 400 .8rem/1.
 <header id="inicio">
   <div class="wrap">
     <div>
-      <p class="label">Portafolio · Tunja, Colombia</p>
+      <p class="label">Portafolio · Colombia · Disponible para trabajo remoto</p>
       <h1>Leonardo Andrés Estepa Castro</h1>
-      <p class="role">Ethical Hacker · Ingeniero de Sistemas en formación</p>
-      <p class="lead">Busco y documento vulnerabilidades en redes y aplicaciones web. Vengo del desarrollo full stack, así que entiendo cómo se construye el software que pruebo y cómo corregirlo.</p>
+      <p class="role">Analista SOC Junior · Ethical Hacker certificado por Cisco · Ingeniero de Sistemas</p>
+      <p class="lead">Protejo redes y aplicaciones: segmentación, firewall, VPN y monitoreo en infraestructura real, y controles OWASP probados en mis propios proyectos. Vengo del desarrollo backend, así que entiendo cómo se construye el software que defiendo y cómo corregirlo.</p>
       <div class="actions">
         <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="#experiencia">Experiencia</a>
         <a class="btn" href="https://github.com/Hawks-L" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/leonardo-andr%C3%A9s-estepa-castro" rel="noopener">LinkedIn</a>
       </div>
     </div>
     <pre class="scan" aria-label="Resumen del perfil en formato de escaneo"><span class="p">$</span> nmap -sV leonardo-estepa
-<span class="c">Nmap scan report for leonardo-estepa (Tunja, CO)</span>
+<span class="c">Nmap scan report for leonardo-estepa (Colombia, remote)</span>
 PORT      STATE  SERVICE          VERSION
-22/tcp    <span class="o">open</span>   ethical-hacking  Cisco NetAcad Ethical Hacker (2025)
-80/tcp    <span class="o">open</span>   web-dev          JavaScript, Python, Java
-443/tcp   <span class="o">open</span>   secure-coding    OWASP Top 10
+22/tcp    <span class="o">open</span>   ethical-hacking  Cisco NetAcad Ethical Hacker (dic 2025)
+443/tcp   <span class="o">open</span>   secure-coding    OWASP Top 10, ISO/IEC 27002:2022
+1194/udp  <span class="o">open</span>   network-sec      pfSense, OpenVPN, VLANs, Zabbix
 3306/tcp  <span class="o">open</span>   data             Especialización en Ciencia de Datos (en curso)
+8000/tcp  <span class="o">open</span>   backend          Python, Node.js, Java
+8080/tcp  <span class="o">open</span>   english          C2 · EF SET 72/100
 <span class="c">Service detection performed. 1 host up.</span></pre>
   </div>
 </header>
@@ -187,8 +191,9 @@ PORT      STATE  SERVICE          VERSION
   <div class="wrap">
     <div class="sec-head"><p class="label">Sobre mí</p><h2>Del código a la seguridad</h2></div>
     <div class="prose">
-      <p>Estudio décimo semestre de Ingeniería de Sistemas en la Universidad Santo Tomás y cursé la certificación Ethical Hacker de Cisco Networking Academy. Me formé primero como desarrollador full stack, y esa base es la que hoy uso para analizar aplicaciones desde adentro.</p>
-      <p>Me interesa el pentesting de redes y aplicaciones web, el hardening de servidores y la seguridad de dispositivos IoT. Documento cada prueba de forma clara, porque un hallazgo solo sirve si alguien puede entenderlo y corregirlo.</p>
+      <p>Terminé el plan de estudios de Ingeniería de Sistemas en la Universidad Santo Tomás (grado previsto para 2027), estudio la Especialización en Ciencia de Datos y tengo la certificación Ethical Hacker de Cisco Networking Academy. Me formé primero como desarrollador backend y full stack, y esa base es la que hoy uso para analizar aplicaciones desde adentro.</p>
+      <p>En mi práctica empresarial diseñé e implementé la red de una empresa: segmentación por VLANs, firewall pfSense, VPN con OpenVPN, filtrado web y monitoreo con Zabbix.</p>
+      <p>Busco un primer rol remoto como analista SOC o de ciberseguridad. Me interesa el pentesting de redes y aplicaciones web, el hardening de servidores y la seguridad de dispositivos IoT. Documento cada prueba de forma clara, porque un hallazgo solo sirve si alguien puede entenderlo y corregirlo.</p>
     </div>
   </div>
 </section>
@@ -208,24 +213,29 @@ PORT      STATE  SERVICE          VERSION
         <ul class="tags"><li>OWASP Top 10</li><li>Burp Suite</li><li>SQLi / XSS</li><li>Desarrollo seguro</li></ul>
       </article>
       <article class="skill">
+        <h3>Redes y seguridad perimetral</h3>
+        <p>Diseño e implementación de redes segmentadas con firewall, VPN, filtrado web y monitoreo, aplicado en una empresa real.</p>
+        <ul class="tags"><li>pfSense</li><li>VLANs</li><li>OpenVPN</li><li>Squid / SquidGuard</li><li>Zabbix</li><li>Cisco</li><li>UniFi</li></ul>
+      </article>
+      <article class="skill">
         <h3>Redes, servidores e IoT</h3>
         <p>Ataques a redes cableadas e inalámbricas, medidas de protección en servidores y riesgos de dispositivos IoT.</p>
         <ul class="tags"><li>Wireshark</li><li>Wi-Fi</li><li>Hardening</li><li>IoT</li></ul>
       </article>
       <article class="skill">
-        <h3>Desarrollo full stack</h3>
-        <p>Aplicaciones cliente-servidor y scripts para automatizar tareas de análisis.</p>
-        <ul class="tags"><li>JavaScript</li><li>Python</li><li>Java</li><li>UX/UI</li></ul>
+        <h3>Desarrollo backend y full stack</h3>
+        <p>APIs REST con pruebas automatizadas y CI, y scripts para automatizar tareas de análisis.</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Node.js</li><li>Express</li><li>Java</li><li>Spring Boot</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>GitHub Actions</li></ul>
       </article>
       <article class="skill">
-        <h3>Reportes y documentación</h3>
-        <p>Informes técnicos con hallazgos, impacto y recomendaciones, además de manuales de usuario.</p>
-        <ul class="tags"><li>Informes de pentest</li><li>CVSS</li><li>Documentación técnica</li></ul>
+        <h3>Auditoría, reportes y documentación</h3>
+        <p>Evaluación de controles, informes técnicos con hallazgos, impacto y recomendaciones, además de manuales de usuario.</p>
+        <ul class="tags"><li>ISO/IEC 27002:2022</li><li>Informes de pentest</li><li>CVSS</li><li>Documentación técnica</li></ul>
       </article>
       <article class="skill">
         <h3>Habilidades blandas</h3>
-        <p>Liderazgo, trabajo en equipo, pensamiento analítico y resolución de problemas. Inglés intermedio.</p>
-        <ul class="tags"><li>Liderazgo</li><li>Trabajo en equipo</li><li>Inglés intermedio</li></ul>
+        <p>Liderazgo, trabajo en equipo, pensamiento analítico y resolución de problemas. Inglés C2 (EF SET 72/100).</p>
+        <ul class="tags"><li>Liderazgo</li><li>Trabajo en equipo</li><li>Scrum</li><li>Inglés C2</li></ul>
       </article>
     </div>
   </div>
@@ -243,6 +253,24 @@ PORT      STATE  SERVICE          VERSION
   </div>
 </section>
 
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Experiencia</p><h2>Práctica empresarial</h2></div>
+    <div class="projects">
+      <article class="project">
+        <div class="project-top"><h3>Practicante de Infraestructura de Redes · JS Ingeniería</h3><span class="meta">sep–nov 2025</span></div>
+        <ul class="points">
+          <li>Diagnóstico de la red existente y rediseño con segmentación por VLANs (administración, operativa e invitados) y plan de direccionamiento IP, preparada para crecer de 2 a 10 equipos y 3 áreas.</li>
+          <li>Firewall pfSense con DHCP, NAT y políticas de seguridad, acceso remoto por VPN con OpenVPN y filtrado web con Squid y SquidGuard.</li>
+          <li>Switch Cisco CB250 y puntos de acceso Ubiquiti UniFi con redes separadas para la empresa y para invitados.</li>
+          <li>Monitoreo con Zabbix, pruebas de conectividad y seguridad, y documentación con recomendaciones de mantenimiento.</li>
+        </ul>
+        <ul class="tags"><li>pfSense</li><li>VLANs</li><li>OpenVPN</li><li>SquidGuard</li><li>Zabbix</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="proyectos">
   <div class="wrap">
     <div class="sec-head"><p class="label">Proyectos</p><h2>Trabajo destacado</h2></div>
@@ -257,13 +285,36 @@ PORT      STATE  SERVICE          VERSION
         <ul class="tags"><li>Pentesting</li><li>Redes</li><li>IoT</li></ul>
       </article>
       <article class="project">
-        <div class="project-top"><h3>Aplicación web cliente-servidor</h3><span class="meta">Desarrollador full stack · mar–jun 2025</span></div>
+        <div class="project-top"><h3><a href="https://github.com/Hawks-L/Login-Seguro" rel="noopener">Login Seguro</a>: API de autenticación con controles OWASP</h3><span class="meta">Proyecto personal · 2026</span></div>
         <ul class="points">
-          <li>Front-end en JavaScript y back-end en Python y Java.</li>
-          <li>Interfaz diseñada con principios de UX/UI.</li>
-          <li>Documentación técnica y manuales de usuario.</li>
+          <li>Mitiga fuerza bruta, enumeración de usuarios, inyección NoSQL, tokens con <code>alg: none</code> y escalada de privilegios, con cada control mapeado a una categoría OWASP.</li>
+          <li>13 pruebas automatizadas verifican los controles y <code>npm audit</code> corre en cada push con GitHub Actions.</li>
         </ul>
-        <ul class="tags"><li>JavaScript</li><li>Python</li><li>Java</li></ul>
+        <ul class="tags"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li><li>bcrypt</li><li>Helmet</li></ul>
+      </article>
+      <article class="project">
+        <div class="project-top"><h3><a href="https://github.com/Hawks-L/Sistema-de-Votaciones-ciberseguridad-" rel="noopener">Sistema de votaciones</a> con análisis de seguridad</h3><span class="meta">Proyecto académico · 2026</span></div>
+        <ul class="points">
+          <li>Aplicación full stack con backend por capas y análisis de riesgos documentado: controles implementados, pruebas que los verifican y pendientes.</li>
+          <li>Restricción única en la base de datos contra el doble voto por condición de carrera, validación estricta con Zod y rate limiting.</li>
+        </ul>
+        <ul class="tags"><li>React</li><li>Express</li><li>Supabase</li><li>Zod</li><li>CI</li></ul>
+      </article>
+      <article class="project">
+        <div class="project-top"><h3><a href="https://github.com/Hawks-L/auditsys-mini" rel="noopener">AuditSys Mini</a>: auditorías de seguridad de la información</h3><span class="meta">Proyecto académico en pareja · 2026</span></div>
+        <ul class="points">
+          <li>Evalúa controles de ISO/IEC 27002:2022, registra evidencias y hallazgos y genera un informe con indicadores de cumplimiento.</li>
+          <li>Contraseñas con scrypt y roles de administrador y auditor, sin dependencias externas.</li>
+        </ul>
+        <ul class="tags"><li>ISO 27002</li><li>Node.js</li><li>SQLite</li></ul>
+      </article>
+      <article class="project">
+        <div class="project-top"><h3><a href="https://github.com/Hawks-L/everwod-faq-detection" rel="noopener">Detección de FAQs</a> para agentes de IA en WhatsApp</h3><span class="meta">Living Lab con Everwod Technologies · 2026</span></div>
+        <ul class="points">
+          <li>Pipeline que analizó 9.294 mensajes reales de 15 negocios y agrupó el 95,5 % en temas para proponer FAQs con un LLM local.</li>
+          <li>API protegida con API key, entradas tipadas y consultas parametrizadas, con pruebas de seguridad en CI.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>scikit-learn</li><li>Ollama</li></ul>
       </article>
       <article class="project pending">
         <h3>Writeups de laboratorios</h3>
@@ -284,8 +335,16 @@ PORT      STATE  SERVICE          VERSION
         <a class="btn cert-link" href="https://www.credly.com/badges/000e8911-a3c7-481f-b3dd-c20debfb7e2b" rel="noopener">Verificar en Credly</a>
       </div>
     </div>
+    <div class="cert">
+      <div class="seal" aria-hidden="true">C2</div>
+      <div>
+        <h3>EF SET English Certificate · 72/100 (C2)</h3>
+        <p>EF Standard English Test · diciembre de 2026</p>
+        <a class="btn cert-link" href="https://cert.efset.org/ahRsL7" rel="noopener">Verificar certificado</a>
+      </div>
+    </div>
     <dl class="timeline">
-      <div><dt>2022 – hoy</dt><dd><strong>Ingeniería de Sistemas</strong>Universidad Santo Tomás</dd></div>
+      <div><dt>2022 – 2026</dt><dd><strong>Ingeniería de Sistemas</strong>Universidad Santo Tomás · plan de estudios culminado, grado previsto para 2027</dd></div>
       <div><dt>En curso</dt><dd><strong>Especialización en Ciencia de Datos</strong>Universidad Santo Tomás</dd></div>
     </dl>
   </div>
